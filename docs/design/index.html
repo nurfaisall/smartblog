@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SmartBlog — Wiki & Blog Cerdas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></symbol>
+  <symbol id="i-twitter" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.13c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.05.74.8 1.18 1.82 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.79.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ─── TOPBAR ─────────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka menu"><svg width="20" height="20"><use href="#i-menu"/></svg></button>
+
+      <a href="#/" class="brand" data-screen-label="brand">
+        <div class="brand-mark">S</div>
+        <div class="brand-name">Smart<em>Blog</em></div>
+      </a>
+
+      <nav class="nav">
+        <a href="#/" data-nav="home">Beranda</a>
+        <a href="#/article/auto-linking" data-nav="article">Artikel</a>
+        <a href="#/glossary" data-nav="glossary">Glosarium</a>
+        <a href="#/topics">Topik</a>
+        <a href="#/about">Tentang</a>
+      </nav>
+
+      <div class="topbar-search">
+        <svg width="14" height="14"><use href="#i-search"/></svg>
+        <input type="text" placeholder="Cari artikel, istilah, atau penulis…" />
+        <kbd>⌘K</kbd>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" aria-label="Notifikasi"><svg width="18" height="18"><use href="#i-bell"/></svg><span class="dot"></span></button>
+        <button class="icon-btn" aria-label="Bookmarks"><svg width="18" height="18"><use href="#i-bookmark"/></svg></button>
+        <a href="#/login" class="btn btn-ghost" data-nav-extra="login">Masuk</a>
+        <a href="#/login" class="btn btn-primary">Tulis Artikel</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ─── LAYOUT ─────────────────────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <h4>Jelajah</h4>
+        <div class="sidebar-list">
+          <a href="#/" class="sidebar-link" data-nav="home"><span class="dot-color" style="background:var(--terracotta)"></span>Beranda<span class="sidebar-count">∞</span></a>
+          <a href="#/article/auto-linking" class="sidebar-link" data-nav="article"><span class="dot-color" style="background:var(--teal)"></span>Artikel Pilihan<span class="sidebar-count">142</span></a>
+          <a href="#/glossary" class="sidebar-link" data-nav="glossary"><span class="dot-color" style="background:var(--amber)"></span>Glosarium<span class="sidebar-count">87</span></a>
+          <a href="#" class="sidebar-link"><span class="dot-color" style="background:var(--ink-2)"></span>Penulis<span class="sidebar-count">12</span></a>
+          <a href="#" class="sidebar-link"><span class="dot-color" style="background:var(--paper-3)"></span>Garis Waktu<span class="sidebar-count">2024</span></a>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Kategori</h4>
+        <div class="sidebar-list">
+          <a href="#" class="sidebar-link">Riset & NLP<span class="sidebar-count">34</span></a>
+          <a href="#" class="sidebar-link">Rekayasa<span class="sidebar-count">28</span></a>
+          <a href="#" class="sidebar-link">Desain Produk<span class="sidebar-count">22</span></a>
+          <a href="#" class="sidebar-link">Catatan Pribadi<span class="sidebar-count">19</span></a>
+          <a href="#" class="sidebar-link">Esai Panjang<span class="sidebar-count">15</span></a>
+          <a href="#" class="sidebar-link">Tutorial<span class="sidebar-count">12</span></a>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Tag Populer</h4>
+        <div class="sidebar-tag-cloud">
+          <span class="tag">embedding</span>
+          <span class="tag">tooltip</span>
+          <span class="tag">typesense</span>
+          <span class="tag">SSR</span>
+          <span class="tag">linguistik</span>
+          <span class="tag">redis</span>
+          <span class="tag">tiptap</span>
+          <span class="tag">bahasa</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Sedang Dibahas</h4>
+        <div class="sidebar-list">
+          <a href="#" class="sidebar-link" style="line-height:1.35; padding-top:8px; padding-bottom:8px">
+            <span style="display:flex; flex-direction:column; gap:2px">
+              <span style="font-size:13px">Bagaimana auto-link tahu konteks?</span>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3)">23 komentar · 2j lalu</span>
+            </span>
+          </a>
+          <a href="#" class="sidebar-link" style="line-height:1.35; padding-top:8px; padding-bottom:8px">
+            <span style="display:flex; flex-direction:column; gap:2px">
+              <span style="font-size:13px">Tooltip vs sidenote: mana lebih baik?</span>
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3)">11 komentar · 6j lalu</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN AREA ─────────────────────────────────────────────── -->
+    <main class="main">
+
+      <!-- ═══════ VIEW: HOME ═══════════════════════════════════════ -->
+      <section class="view active" id="view-home" data-screen-label="01 Home">
+
+        <div class="hero">
+          <div>
+            <div class="eyebrow hero-eyebrow">
+              <span class="pulse"></span>
+              Edisi · Mei 2026 · No. 47
+            </div>
+            <h1>
+              Sebuah catatan kecil yang <em>tahu dirinya sendiri</em> — dan
+              <span class="auto-link-demo">menautkan setiap gagasan</span> ke gagasan lain.
+            </h1>
+            <p>SmartBlog adalah perpustakaan pribadi yang terus tumbuh. Setiap kali Anda menulis, mesin semantik kami mencari koneksi tersembunyi, membangun jaringan rujukan, dan menampilkan tooltip definisi pada istilah-istilah penting.</p>
+            <div class="hero-cta">
+              <a href="#/article/auto-linking" class="btn btn-primary">Baca Edisi Ini <svg width="14" height="14"><use href="#i-arrow-right"/></svg></a>
+              <a href="#/glossary" class="btn btn-ghost"><svg width="14" height="14"><use href="#i-book"/></svg> Jelajahi Glosarium</a>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="num">1.284</span>
+              <div class="label">Artikel terpublikasi</div>
+              <div class="trend">↗ +14 minggu ini</div>
+            </div>
+            <div class="hero-stat">
+              <span class="num">8.917</span>
+              <div class="label">Hyperlink otomatis</div>
+              <div class="trend">↗ 87% diapprove</div>
+            </div>
+            <div class="hero-stat">
+              <span class="num">412</span>
+              <div class="label">Istilah glosarium</div>
+              <div class="trend">↗ 87 punya definisi</div>
+            </div>
+            <div class="hero-stat">
+              <span class="num">94<em>%</em></span>
+              <div class="label">Akurasi auto-link</div>
+              <div class="trend">↗ target 85%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED -->
+        <div class="section-head">
+          <h2>Artikel Pilihan</h2>
+          <div class="meta">
+            <span>Diperbarui 3 jam lalu</span>
+            <a href="#">Lihat semua</a>
+          </div>
+        </div>
+
+        <div class="featured-grid">
+          <article class="card-article large" onclick="goTo('article/auto-linking')">
+            <div class="card-img">
+              <!-- striped placeholder -->
+              <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="p1" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <rect width="22" height="22" fill="oklch(0.94 0.03 195)"/>
+                    <line x1="0" y1="0" x2="0" y2="22" stroke="oklch(0.55 0.10 195 / 0.35)" stroke-width="6"/>
+                  </pattern>
+                </defs>
+                <rect width="800" height="500" fill="url(#p1)"/>
+                <circle cx="600" cy="180" r="120" fill="oklch(0.78 0.13 80 / 0.35)"/>
+                <circle cx="640" cy="220" r="60" fill="oklch(0.62 0.13 42 / 0.45)"/>
+              </svg>
+              <span class="img-label">[ hero · ilustrasi-jaringan-rujukan.svg ]</span>
+            </div>
+            <div class="card-cat">Riset & NLP · 12 menit baca</div>
+            <h3>Bagaimana sebuah blog bisa menautkan dirinya sendiri tanpa diminta?</h3>
+            <p>Sebuah eksplorasi mendalam tentang embedding multibahasa, pencarian vektor, dan kenapa kemiripan kosinus 0.7 menjadi ambang yang masuk akal — sebuah catatan dari ruang kerja kecil.</p>
+            <div class="card-meta">
+              <div class="author-avatar">AR</div>
+              <span><strong style="color:var(--ink)">Andra Rifai</strong> · 12 Mei 2026</span>
+            </div>
+          </article>
+
+          <article class="card-article" onclick="goTo('article/auto-linking')">
+            <div class="card-img">
+              <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="p2" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <rect width="14" height="14" fill="oklch(0.94 0.04 42)"/>
+                    <circle cx="7" cy="7" r="1.6" fill="oklch(0.62 0.13 42 / 0.55)"/>
+                  </pattern>
+                </defs>
+                <rect width="600" height="480" fill="url(#p2)"/>
+                <rect x="80" y="120" width="440" height="240" rx="12" fill="oklch(0.20 0.015 80 / 0.85)"/>
+                <rect x="100" y="150" width="200" height="14" rx="3" fill="oklch(0.78 0.13 80)"/>
+                <rect x="100" y="180" width="380" height="6" rx="3" fill="oklch(0.95 0.01 80 / 0.5)"/>
+                <rect x="100" y="200" width="320" height="6" rx="3" fill="oklch(0.95 0.01 80 / 0.5)"/>
+                <rect x="100" y="220" width="360" height="6" rx="3" fill="oklch(0.95 0.01 80 / 0.5)"/>
+                <rect x="100" y="240" width="220" height="6" rx="3" fill="oklch(0.78 0.13 80 / 0.7)"/>
+              </svg>
+              <span class="img-label">[ desain · tooltip-anatomy.svg ]</span>
+            </div>
+            <div class="card-cat">Desain Produk · 8 menit</div>
+            <h3>Anatomi sebuah tooltip yang sopan</h3>
+            <p>Kapan tooltip membantu, kapan ia mengganggu, dan mengapa 200ms adalah batas kesabaran manusia.</p>
+            <div class="card-meta">
+              <div class="author-avatar">SH</div>
+              <span><strong style="color:var(--ink)">Sari Hadi</strong> · 8 Mei</span>
+            </div>
+          </article>
+
+          <article class="card-article" onclick="goTo('article/auto-linking')">
+            <div class="card-img">
+              <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="p3" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <rect width="32" height="32" fill="oklch(0.93 0.014 85)"/>
+                    <path d="M0 0 L32 32 M-8 24 L8 40 M24 -8 L40 8" stroke="oklch(0.42 0.015 80 / 0.25)" stroke-width="2"/>
+                  </pattern>
+                </defs>
+                <rect width="600" height="480" fill="url(#p3)"/>
+                <g transform="translate(120 90)">
+                  <circle r="50" fill="oklch(0.55 0.10 195)"/>
+                  <text y="6" text-anchor="middle" font-family="serif" font-size="38" font-style="italic" fill="white">A</text>
+                </g>
+                <g transform="translate(300 240)"><circle r="38" fill="oklch(0.78 0.13 80)"/><text y="6" text-anchor="middle" font-family="serif" font-size="28" font-style="italic" fill="oklch(0.20 0.015 80)">B</text></g>
+                <g transform="translate(460 130)"><circle r="44" fill="oklch(0.62 0.13 42)"/><text y="6" text-anchor="middle" font-family="serif" font-size="32" font-style="italic" fill="white">C</text></g>
+                <g transform="translate(420 350)"><circle r="34" fill="oklch(0.20 0.015 80)"/><text y="5" text-anchor="middle" font-family="serif" font-size="24" font-style="italic" fill="white">D</text></g>
+                <line x1="170" y1="90" x2="300" y2="240" stroke="oklch(0.20 0.015 80 / 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                <line x1="300" y1="240" x2="460" y2="130" stroke="oklch(0.20 0.015 80 / 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                <line x1="300" y1="240" x2="420" y2="350" stroke="oklch(0.20 0.015 80 / 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                <line x1="460" y1="130" x2="420" y2="350" stroke="oklch(0.20 0.015 80 / 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+              <span class="img-label">[ diagram · graf-koneksi.svg ]</span>
+            </div>
+            <div class="card-cat">Rekayasa · 14 menit</div>
+            <h3>Glosarium sebagai struktur data, bukan sekadar daftar kata</h3>
+            <p>Mengapa kami memilih graf alih-alih tabel datar untuk menyimpan istilah, definisi, dan rujukannya.</p>
+            <div class="card-meta">
+              <div class="author-avatar">YP</div>
+              <span><strong style="color:var(--ink)">Yoga Pradana</strong> · 5 Mei</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- POSTING TERBARU -->
+        <div class="section-head">
+          <h2>Postingan Terbaru</h2>
+          <div class="meta">
+            <span>57 postingan minggu ini</span>
+            <a href="#">Lihat arsip</a>
+          </div>
+        </div>
+
+        <div class="post-list">
+          <article class="post-row" onclick="goTo('article/auto-linking')">
+            <div class="idx">01</div>
+            <div>
+              <h4>Ambang batas 0.7 — sebuah angka, sebuah keputusan</h4>
+              <div class="post-row-meta"><span>Andra Rifai</span><span>· Riset & NLP</span><span>· 6 menit baca</span></div>
+            </div>
+            <span class="links-count">12 auto-link</span>
+            <span class="post-date">12 Mei 2026</span>
+          </article>
+          <article class="post-row" onclick="goTo('article/auto-linking')">
+            <div class="idx">02</div>
+            <div>
+              <h4>Bahasa Indonesia, tokenizer, dan dilema kata majemuk</h4>
+              <div class="post-row-meta"><span>Maya Wulandari</span><span>· Linguistik</span><span>· 9 menit baca</span></div>
+            </div>
+            <span class="links-count">8 auto-link</span>
+            <span class="post-date">10 Mei 2026</span>
+          </article>
+          <article class="post-row" onclick="goTo('article/auto-linking')">
+            <div class="idx">03</div>
+            <div>
+              <h4>Apa yang terjadi di balik penekanan tombol "Publish"?</h4>
+              <div class="post-row-meta"><span>Yoga Pradana</span><span>· Rekayasa</span><span>· 11 menit baca</span></div>
+            </div>
+            <span class="links-count">15 auto-link</span>
+            <span class="post-date">9 Mei 2026</span>
+          </article>
+          <article class="post-row" onclick="goTo('article/auto-linking')">
+            <div class="idx">04</div>
+            <div>
+              <h4>Redis TTL 5 menit: kompromi antara konsistensi & kecepatan</h4>
+              <div class="post-row-meta"><span>Bima Setiawan</span><span>· Rekayasa</span><span>· 5 menit baca</span></div>
+            </div>
+            <span class="links-count">7 auto-link</span>
+            <span class="post-date">7 Mei 2026</span>
+          </article>
+          <article class="post-row" onclick="goTo('article/auto-linking')">
+            <div class="idx">05</div>
+            <div>
+              <h4>Saya menulis 2.000 kata, mesin menemukan 23 rujukan</h4>
+              <div class="post-row-meta"><span>Sari Hadi</span><span>· Catatan Pribadi</span><span>· 4 menit baca</span></div>
+            </div>
+            <span class="links-count">23 auto-link</span>
+            <span class="post-date">5 Mei 2026</span>
+          </article>
+          <article class="post-row" onclick="goTo('article/auto-linking')">
+            <div class="idx">06</div>
+            <div>
+              <h4>Glosarium yang tumbuh sendiri — pengalaman 6 bulan</h4>
+              <div class="post-row-meta"><span>Andra Rifai</span><span>· Esai Panjang</span><span>· 18 menit baca</span></div>
+            </div>
+            <span class="links-count">31 auto-link</span>
+            <span class="post-date">3 Mei 2026</span>
+          </article>
+        </div>
+
+        <!-- GLOSARIUM PREVIEW -->
+        <div class="section-head">
+          <h2>Dari Glosarium</h2>
+          <div class="meta">
+            <span>3 istilah baru pekan ini</span>
+            <a href="#/glossary">Buka glosarium</a>
+          </div>
+        </div>
+
+        <div class="glossary-preview">
+          <div class="glossary-card" onclick="goTo('glossary')">
+            <div class="cat">Riset & NLP</div>
+            <div class="term">Embedding</div>
+            <div class="def">Representasi numerik dari sebuah frasa dalam ruang vektor berdimensi tinggi — semakin dekat dua titik, semakin dekat maknanya.</div>
+          </div>
+          <div class="glossary-card" onclick="goTo('glossary')">
+            <div class="cat">Rekayasa</div>
+            <div class="term">Vector Similarity</div>
+            <div class="def">Ukuran kedekatan antara dua embedding — biasanya menggunakan cosine similarity dengan rentang nilai antara -1 hingga 1.</div>
+          </div>
+          <div class="glossary-card" onclick="goTo('glossary')">
+            <div class="cat">Rekayasa</div>
+            <div class="term">Typesense</div>
+            <div class="def">Mesin pencarian open-source yang mendukung full-text search dan pencarian vektor dalam satu indeks — alternatif yang lebih ringan dibanding Elasticsearch.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ VIEW: ARTICLE ════════════════════════════════════ -->
+      <section class="view" id="view-article" data-screen-label="02 Article">
+        <div class="article-shell">
+          <article class="article-main">
+            <header class="article-header">
+              <div class="article-breadcrumb">
+                <a href="#/">Beranda</a>
+                <span class="sep">/</span>
+                <a href="#">Riset & NLP</a>
+                <span class="sep">/</span>
+                <span class="current">Auto-Linking Semantik</span>
+              </div>
+
+              <h1 class="article-title">Bagaimana sebuah blog bisa menautkan dirinya sendiri tanpa diminta?</h1>
+              <p class="article-subtitle">Sebuah eksplorasi mendalam tentang embedding multibahasa, pencarian vektor, dan kenapa kemiripan kosinus 0.7 menjadi ambang yang masuk akal.</p>
+
+              <div class="article-meta-row">
+                <div class="author">
+                  <div class="author-avatar">AR</div>
+                  <div>
+                    <div class="author-name">Andra Rifai</div>
+                    <div style="font-family:var(--font-mono); font-size:11px; color:var(--ink-3); letter-spacing:.05em">Penulis · 47 artikel</div>
+                  </div>
+                </div>
+                <span class="divider"></span>
+                <span>12 Mei 2026 · 12 menit baca</span>
+                <span class="divider"></span>
+                <span class="pill"><svg width="11" height="11"><use href="#i-link"/></svg> 23 auto-link</span>
+                <span class="pill" style="background:var(--terracotta-soft); color:oklch(0.45 0.13 42)">7 istilah</span>
+              </div>
+            </header>
+
+            <div class="article-hero-img">
+              <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <pattern id="hero-stripe" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+                    <rect width="40" height="40" fill="oklch(0.94 0.03 195)"/>
+                    <line x1="0" y1="0" x2="0" y2="40" stroke="oklch(0.55 0.10 195 / 0.30)" stroke-width="12"/>
+                  </pattern>
+                </defs>
+                <rect width="1200" height="600" fill="url(#hero-stripe)"/>
+                <g transform="translate(600 300)">
+                  <circle r="180" fill="none" stroke="oklch(0.20 0.015 80 / 0.35)" stroke-width="1.5" stroke-dasharray="3 6"/>
+                  <circle r="110" fill="none" stroke="oklch(0.20 0.015 80 / 0.5)" stroke-width="1.5" stroke-dasharray="3 6"/>
+                  <circle cx="-180" cy="0" r="22" fill="oklch(0.62 0.13 42)"/>
+                  <circle cx="127" cy="-127" r="18" fill="oklch(0.78 0.13 80)"/>
+                  <circle cx="155" cy="92" r="14" fill="oklch(0.20 0.015 80)"/>
+                  <circle cx="-78" cy="-78" r="16" fill="oklch(0.55 0.10 195)"/>
+                  <circle r="44" fill="oklch(0.20 0.015 80)"/>
+                  <text y="6" text-anchor="middle" font-family="Newsreader, serif" font-size="32" font-style="italic" fill="oklch(0.78 0.13 80)">∞</text>
+                </g>
+              </svg>
+              <span class="caption">[ ilustrasi · graf-rujukan-otomatis.svg — drop final ]</span>
+            </div>
+
+            <div class="prose" id="prose">
+              <p>Pada suatu Selasa siang yang biasa saja, saya menulis sebuah catatan tentang <span class="glossary-term">embedding multibahasa<span class="tooltip"><span class="tip-term">Embedding multibahasa</span>Representasi vektor yang dilatih pada banyak bahasa sekaligus, sehingga kata "rumah" dan "house" berada berdekatan dalam ruang vektor yang sama.<span class="tip-cat">Riset & NLP</span></span></span> — sesuatu yang sudah saya bahas berkali-kali sebelumnya. Tetapi kali ini, beberapa detik setelah tombol <em>Publish</em> ditekan, editor menampilkan panel kecil di sebelah kanan: <strong>"Kami menemukan 7 rujukan ke postingan Anda yang lain. Setujui?"</strong></p>
+
+              <p>Saya membaca daftarnya, dan dari tujuh saran, enam terasa benar. Yang ketujuh terlalu jauh — tapi saya tidak repot mematikannya. Saya hanya menekan <em>approve</em> untuk enam, dan dalam tiga klik berikutnya artikel saya sudah punya enam <a href="#/article/auto-linking" class="autolink">hyperlink otomatis</a> ke postingan lama. Catatan saya, untuk pertama kalinya, terhubung pada dirinya sendiri.</p>
+
+              <h2 id="s1">Mengapa kita memerlukan ini sama sekali?</h2>
+              <p>Sebagian besar blog hidup sebagai pulau-pulau. Setiap postingan berdiri sendiri, dengan dunia kecilnya. Tapi pengetahuan tidak bekerja seperti itu. Sebuah esai tentang <span class="glossary-term">vector similarity<span class="tooltip"><span class="tip-term">Vector similarity</span>Ukuran kedekatan dua vektor dalam ruang berdimensi tinggi; nilai 1 berarti identik, 0 berarti tegak lurus, -1 berlawanan arah.<span class="tip-cat">Rekayasa</span></span></span> seharusnya menunjuk ke catatan tentang <a href="#/article/auto-linking" class="autolink">cosine similarity</a>, yang menunjuk ke catatan tentang ruang vektor, yang menunjuk ke catatan tentang <span class="glossary-term">embedding<span class="tooltip"><span class="tip-term">Embedding</span>Representasi numerik dari sebuah frasa dalam ruang vektor berdimensi tinggi.<span class="tip-cat">Riset & NLP</span></span></span>. Tanpa tautan, jaringan ini tetap tersembunyi.</p>
+
+              <p>Masalahnya: menautkan secara manual itu pekerjaan yang membosankan dan, lebih buruk, tidak konsisten. Hari Senin saya rajin, hari Jumat saya malas. Postingan yang ditulis dengan tergesa-gesa tidak pernah mendapat hyperlink yang layak diterimanya. Maka kami bertanya: bagaimana jika sistem itu sendiri yang membaca tulisan kami, dan menyarankan tautan?</p>
+
+              <blockquote>"A wiki is not about technology. It's about people who want to share." — sebuah pengingat lama, kini ditafsirkan ulang oleh sebuah mesin yang membaca apa yang mereka tulis.</blockquote>
+
+              <h2 id="s2">Cara kerjanya, dijelaskan secara perlahan</h2>
+              <p>Saat sebuah artikel dipublikasikan, tiga hal terjadi hampir bersamaan. Pertama, <span class="glossary-term">NLP engine<span class="tooltip"><span class="tip-term">NLP engine</span>Mesin pemroses bahasa alami yang melakukan tokenisasi, ekstraksi frasa, dan menghasilkan embedding.<span class="tip-cat">Riset & NLP</span></span></span> mengekstrak frasa-frasa kunci — biasanya frasa nomina dengan dua kata atau lebih. Frasa "bahasa Indonesia" diambil; frasa "yang" tidak.</p>
+
+              <p>Kedua, setiap frasa diubah menjadi vektor berdimensi 384 menggunakan model <code>paraphrase-multilingual-MiniLM</code>. Vektor ini disimpan di <span class="glossary-term">Typesense<span class="tooltip"><span class="tip-term">Typesense</span>Mesin pencari open-source yang mendukung full-text search dan pencarian vektor dalam satu indeks.<span class="tip-cat">Rekayasa</span></span></span> bersama metadata seperti slug artikel dan posisi kemunculan. Ketiga, untuk setiap frasa di artikel baru, kami menjalankan pencarian vektor: cari frasa-frasa serupa di artikel-artikel lama, ambil yang skornya di atas 0.70.</p>
+
+              <h3 id="s2-1">Mengapa angka 0.70?</h3>
+              <p>Tidak ada jawaban yang elegan untuk pertanyaan ini. Kami mencoba 0.85 (terlalu ketat — hampir tidak ada saran yang muncul) dan 0.55 (terlalu longgar — terlalu banyak <em>false positive</em>). Pada 0.70, panel saran biasanya berisi 5 sampai 15 item, dan rata-rata <a href="#/article/auto-linking" class="autolink">tingkat approval penulis</a> mencapai 87% — di atas target 85% yang kami tetapkan di awal.</p>
+
+              <h2 id="s3">Apa yang masih sulit</h2>
+              <p>Tiga hal yang belum kami pecahkan dengan rapi. Pertama, <strong>frasa polisemi</strong>: kata "kucing" di artikel zoologi tidak boleh menjadi tautan ke postingan kami tentang Adobe Lightroom (yang menyebut kucing pemilik penulis dalam paragraf pembuka). Konteks penting, dan embedding satu-frasa tidak selalu cukup.</p>
+
+              <p>Kedua, <strong>duplikasi</strong>. Jika kata "embedding" muncul lima kali dalam satu artikel, hanya satu yang menjadi tautan — yang pertama. Tapi memilih "yang pertama" tidak selalu benar; kadang penekanan terbaik adalah pada kemunculan kedua atau ketiga. Untuk sekarang kami menerima trade-off ini.</p>
+
+              <p>Ketiga, <strong>artikel target yang dihapus</strong>. Apa yang terjadi pada tautan yang merujuk ke artikel yang kemudian dihapus penulisnya? Kami pakai cascade <code>ON DELETE</code> di Postgres — link otomatis hilang. Tapi pembaca yang sudah men-<em>bookmark</em> tetap melihat referensi mati di pikirannya sendiri.</p>
+
+              <h2 id="s4">Catatan akhir</h2>
+              <p>Saya menulis artikel ini di Tiptap, dengan panel <em>Link Preview</em> di sebelah kanan. Tepat sebelum saya menekan <em>Publish</em>, panel itu menyala dengan 23 saran. Saya setujui 19, tolak 4. Dan dalam waktu kurang dari tiga detik, paragraf-paragraf di atas memiliki rujukan ke semua catatan lama saya yang relevan. Pengetahuan saya, dengan ringan, saling memanggil dirinya sendiri.</p>
+            </div>
+
+            <footer class="article-footer">
+              <div class="tag-row">
+                <span class="tag">embedding</span>
+                <span class="tag">typesense</span>
+                <span class="tag">cosine-similarity</span>
+                <span class="tag">bahasa-indonesia</span>
+                <span class="tag">NLP</span>
+              </div>
+              <div class="article-share">
+                <span class="share-text">Berguna? Bagikan ke jaringan Anda.</span>
+                <button class="share-btn" aria-label="Bagikan ke Twitter"><svg width="14" height="14"><use href="#i-twitter"/></svg></button>
+                <button class="share-btn" aria-label="Bagikan ke LinkedIn"><svg width="14" height="14"><use href="#i-linkedin"/></svg></button>
+                <button class="share-btn" aria-label="Salin tautan"><svg width="14" height="14"><use href="#i-link"/></svg></button>
+                <button class="share-btn" aria-label="Bookmark"><svg width="14" height="14"><use href="#i-bookmark"/></svg></button>
+                <button class="share-btn" aria-label="Bagikan"><svg width="14" height="14"><use href="#i-share"/></svg></button>
+              </div>
+            </footer>
+          </article>
+
+          <aside class="article-rail">
+            <div class="toc-head">Daftar Isi</div>
+            <nav class="toc-list" id="tocList">
+              <a href="#s1" class="current">Mengapa kita memerlukan ini</a>
+              <a href="#s2">Cara kerjanya</a>
+              <a href="#s2-1" class="indent">Mengapa angka 0.70?</a>
+              <a href="#s3">Apa yang masih sulit</a>
+              <a href="#s4">Catatan akhir</a>
+            </nav>
+
+            <div class="toc-head">Artikel Terkait</div>
+            <div class="related-list">
+              <a href="#/article/auto-linking">Glosarium sebagai struktur data, bukan sekadar daftar kata<span>Yoga Pradana · 14 menit</span></a>
+              <a href="#/article/auto-linking">Anatomi sebuah tooltip yang sopan<span>Sari Hadi · 8 menit</span></a>
+              <a href="#/article/auto-linking">Bahasa Indonesia, tokenizer, dan dilema kata majemuk<span>Maya Wulandari · 9 menit</span></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ═══════ VIEW: LOGIN ══════════════════════════════════════ -->
+      <section class="view" id="view-login" data-screen-label="03 Login">
+        <div class="login-shell">
+
+          <div class="login-art">
+            <div class="badge"><span class="pulse-light"></span> Bergabung dengan 1.284 penulis</div>
+            <h2>Tulislah satu kali, biarkan ia <em>terhubung selamanya.</em></h2>
+            <p class="lede">Setiap kata yang Anda tulis hari ini akan menemukan tempatnya di antara semua yang pernah Anda tulis kemarin.</p>
+
+            <div class="features">
+              <div class="feature">
+                <span class="num">01</span>
+                <div class="body"><strong>Auto-link semantik</strong> — frasa di postingan baru otomatis menemukan rujukannya di postingan lama, dengan akurasi 87%.</div>
+              </div>
+              <div class="feature">
+                <span class="num">02</span>
+                <div class="body"><strong>Glosarium yang tumbuh sendiri</strong> — istilah teknis terdeteksi otomatis, definisi disisipkan sebagai tooltip pada setiap kemunculan.</div>
+              </div>
+              <div class="feature">
+                <span class="num">03</span>
+                <div class="body"><strong>Editor real-time</strong> — Tiptap dengan auto-save 30 detik, preview hidup di samping, dan highlight kata-kata yang akan jadi tautan.</div>
+              </div>
+            </div>
+
+            <div class="quote">
+              "Saya menulis 6 bulan, dan SmartBlog membangun atlas dari pikiran saya tanpa diminta."
+              <span class="quote-attrib">— Sari H., Penulis & Peneliti UX</span>
+            </div>
+          </div>
+
+          <div class="login-form">
+            <div class="login-form-inner">
+              <div class="eyebrow">Masuk · Penulis</div>
+              <h2>Selamat datang kembali.</h2>
+              <p class="sub">Belum punya akun? <a href="#/login">Daftar gratis</a> dalam 30 detik.</p>
+
+              <form onsubmit="event.preventDefault(); alert('Demo: form login disubmit');">
+                <div class="field">
+                  <label for="email">Alamat email <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <input type="email" id="email" name="email" placeholder="andra@contoh.id" required autocomplete="email" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="pass">Kata sandi <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <input type="password" id="pass" name="pass" placeholder="••••••••••" required autocomplete="current-password" />
+                    <button type="button" class="show-pass" aria-label="Tampilkan sandi" onclick="togglePass(this)"><svg width="16" height="16"><use href="#i-eye"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label class="checkbox"><input type="checkbox" checked /> Ingat saya selama 30 hari</label>
+                  <a href="#" class="form-link">Lupa sandi?</a>
+                </div>
+
+                <button class="btn btn-primary" type="submit">Masuk ke Dashboard <svg width="14" height="14"><use href="#i-arrow-right"/></svg></button>
+
+                <div class="divider-text">atau lanjutkan dengan</div>
+
+                <div class="sso-buttons">
+                  <button type="button" class="sso-btn"><span class="ico" style="background:#fff; border:1px solid var(--rule); position:relative">
+                    <svg width="10" height="10" viewBox="0 0 24 24" style="position:absolute; inset:3px"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09a6.6 6.6 0 0 1 0-4.22V7.07H2.18a11 11 0 0 0 0 9.86z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
+                  </span>Google</button>
+                  <button type="button" class="sso-btn"><span class="ico" style="background:var(--ink); position:relative">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff" style="position:absolute; inset:3px"><use href="#i-github"/></svg>
+                  </span>GitHub</button>
+                </div>
+
+                <p style="text-align:center; font-size:11.5px; color:var(--ink-3); margin-top:24px; font-family:var(--font-mono); letter-spacing:.04em">
+                  Dengan masuk, Anda menyetujui <a href="#" class="form-link">Ketentuan</a> & <a href="#" class="form-link">Privasi</a>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ VIEW: GLOSSARY ═══════════════════════════════════ -->
+      <section class="view" id="view-glossary" data-screen-label="04 Glossary">
+        <div class="glossary-head">
+          <div class="eyebrow" style="margin-bottom:14px">Glosarium · 87 istilah · diperbarui Mei 2026</div>
+          <h1>Sebuah <em>kamus kecil</em> yang dibangun perlahan, satu hover pembaca pada suatu waktu.</h1>
+          <p>Setiap istilah di bawah ini muncul lebih dari dua kali di seluruh blog, ditandai oleh mesin, lalu didefinisikan oleh penulis. Hover untuk pratinjau, klik untuk membuka.</p>
+
+          <div class="alpha-jumper">
+            <a class="active">All</a>
+            <a href="#A">A</a>
+            <a href="#C">C</a>
+            <a href="#E">E</a>
+            <a class="disabled">F</a>
+            <a class="disabled">G</a>
+            <a href="#N">N</a>
+            <a class="disabled">O</a>
+            <a href="#R">R</a>
+            <a href="#S">S</a>
+            <a href="#T">T</a>
+            <a href="#V">V</a>
+            <a class="disabled">X</a>
+            <a class="disabled">Y</a>
+            <a class="disabled">Z</a>
+          </div>
+        </div>
+
+        <div class="glossary-section" id="A">
+          <div class="glossary-letter">A <span class="count">3 istilah</span></div>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <div class="cat">Riset & NLP</div>
+              <div class="term">Auto-Linking</div>
+              <div class="def">Proses otomatis menyisipkan hyperlink antar artikel berdasarkan kemiripan semantik frasa, dengan threshold konfigurabel.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">App Router</div>
+              <div class="def">Sistem routing berbasis filesystem di Next.js 14 yang mendukung server components secara native.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="cat">Riset & NLP</div>
+              <div class="term">Approval Rate</div>
+              <div class="def">Persentase saran auto-link yang disetujui penulis — KPI utama untuk akurasi mesin saran.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-section" id="C">
+          <div class="glossary-letter">C <span class="count">2 istilah</span></div>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">Cosine Similarity</div>
+              <div class="def">Ukuran kedekatan antara dua vektor berdasarkan sudut, bukan jarak — nilai 1 berarti arah sama persis.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">Compromise.js</div>
+              <div class="def">Pustaka NLP ringan untuk ekstraksi frasa nomina (noun phrases) dari teks bahasa Inggris.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-section" id="E">
+          <div class="glossary-letter">E <span class="count">2 istilah</span></div>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <div class="cat">Riset & NLP</div>
+              <div class="term">Embedding</div>
+              <div class="def">Representasi numerik dari frasa dalam ruang vektor berdimensi tinggi — dekat di ruang ini berarti dekat dalam makna.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="cat">Riset & NLP</div>
+              <div class="term">Entity Extraction</div>
+              <div class="def">Identifikasi entitas (nama orang, tempat, istilah teknis) dari teks bebas — langkah awal sebelum embedding.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-section" id="N">
+          <div class="glossary-letter">N <span class="count">1 istilah</span></div>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <div class="cat">Riset & NLP</div>
+              <div class="term">NLP Engine</div>
+              <div class="def">Mesin pemroses bahasa alami yang menangani tokenisasi, ekstraksi frasa, dan generasi embedding di server.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-section" id="R">
+          <div class="glossary-letter">R <span class="count">2 istilah</span></div>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">Redis TTL</div>
+              <div class="def">Time-to-live untuk entry cache di Redis — kami menggunakan 300 detik (5 menit) untuk data tooltip glosarium.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">REST API</div>
+              <div class="def">Gaya arsitektur API berbasis HTTP method (GET/POST/PUT/DELETE) yang dipakai di seluruh endpoint SmartBlog.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-section" id="S">
+          <div class="glossary-letter">S <span class="count">2 istilah</span></div>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">Slug</div>
+              <div class="def">Identifier URL-friendly dari sebuah post — selalu unik, lowercase, dan dipisahkan tanda hubung.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">SSR</div>
+              <div class="def">Server-Side Rendering — halaman dirender penuh di server lalu dikirim sebagai HTML, penting untuk SEO halaman glosarium.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-section" id="T">
+          <div class="glossary-letter">T <span class="count">3 istilah</span></div>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">Typesense</div>
+              <div class="def">Mesin pencari open-source yang mendukung full-text & vector search dalam satu indeks; alternatif ringan untuk Elasticsearch.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="cat">Desain Produk</div>
+              <div class="term">Tooltip</div>
+              <div class="def">Lapisan UI kecil yang muncul saat hover; di SmartBlog dipakai untuk menampilkan definisi singkat istilah glosarium.</div>
+            </div>
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">Tiptap</div>
+              <div class="def">WYSIWYG editor berbasis ProseMirror yang dipakai SmartBlog sebagai antarmuka penulisan utama.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-section" id="V">
+          <div class="glossary-letter">V <span class="count">1 istilah</span></div>
+          <div class="glossary-grid">
+            <div class="glossary-card">
+              <div class="cat">Rekayasa</div>
+              <div class="term">Vector Similarity</div>
+              <div class="def">Ukuran kedekatan dua embedding — biasanya menggunakan cosine similarity. Threshold di SmartBlog: 0.70.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#/" class="brand" style="color:var(--paper)">
+          <div class="brand-mark">S</div>
+          <div class="brand-name" style="color:var(--paper)">Smart<em style="color:oklch(0.78 0.13 80)">Blog</em></div>
+        </a>
+        <p>Sebuah perpustakaan pribadi yang menautkan dirinya sendiri — perlahan, semantik, dan tanpa ribut.</p>
+        <form class="footer-newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ Terkirim'">
+          <input type="email" placeholder="alamat email" required />
+          <button type="submit">Berlangganan</button>
+        </form>
+      </div>
+
+      <div class="footer-col">
+        <h5>Produk</h5>
+        <ul>
+          <li><a href="#/">Beranda</a></li>
+          <li><a href="#/article/auto-linking">Artikel</a></li>
+          <li><a href="#/glossary">Glosarium</a></li>
+          <li><a href="#">Penulis <span class="new">12</span></a></li>
+          <li><a href="#">Topik</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Sumber Daya</h5>
+        <ul>
+          <li><a href="#">Dokumentasi</a></li>
+          <li><a href="#">API Referensi <span class="new">v2</span></a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">RSS Feed</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Dukungan</h5>
+        <ul>
+          <li><a href="#">Pusat Bantuan</a></li>
+          <li><a href="#">Kontak</a></li>
+          <li><a href="#">Komunitas</a></li>
+          <li><a href="#">Laporkan Bug</a></li>
+          <li><a href="#">Status Privasi</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Tentang</h5>
+        <ul>
+          <li><a href="#">Filosofi Desain</a></li>
+          <li><a href="#">Tim Inti</a></li>
+          <li><a href="#">Karier <span class="new">3</span></a></li>
+          <li><a href="#">Ketentuan</a></li>
+          <li><a href="#">Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SmartBlog · v2.4.1 · build a8f291c · Mei 2026</span>
+      <div class="social">
+        <a href="#" aria-label="Twitter"><svg width="14" height="14"><use href="#i-twitter"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg width="14" height="14"><use href="#i-github"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="14" height="14"><use href="#i-linkedin"/></svg></a>
+      </div>
+      <span>Dibangun di Bandung dengan ☕ & sedikit ❘</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // ── Tiny hash-based view router ─────────────────────────────────
+  const VIEWS = {
+    '':           { view: 'view-home',     nav: 'home' },
+    '/':          { view: 'view-home',     nav: 'home' },
+    '/article':   { view: 'view-article',  nav: 'article' },
+    '/glossary':  { view: 'view-glossary', nav: 'glossary' },
+    '/login':     { view: 'view-login',    nav: null },
+  };
+
+  function route() {
+    const hash = location.hash.replace(/^#/, '') || '/';
+    // Match prefix: /article/anything → /article
+    let key = '/';
+    if (hash.startsWith('/article')) key = '/article';
+    else if (hash.startsWith('/glossary')) key = '/glossary';
+    else if (hash.startsWith('/login')) key = '/login';
+    else key = '/';
+
+    const target = VIEWS[key];
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === target.view));
+
+    // nav highlight
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.classList.toggle('active', el.dataset.nav === target.nav);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    closeSidebar();
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('DOMContentLoaded', route);
+
+  function goTo(path) { location.hash = '#/' + path; }
+
+  // ── Mobile sidebar ─────────────────────────────────────────────
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  const scrim   = document.getElementById('scrim');
+  function openSidebar()  { sidebar.classList.add('open');  scrim.classList.add('show'); document.body.classList.add('no-scroll'); }
+  function closeSidebar() { sidebar.classList.remove('open'); scrim.classList.remove('show'); document.body.classList.remove('no-scroll'); }
+  menuBtn?.addEventListener('click', openSidebar);
+  scrim?.addEventListener('click', closeSidebar);
+
+  // ── Toggle password visibility ─────────────────────────────────
+  function togglePass(btn) {
+    const input = btn.previousElementSibling;
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+
+  // ── TOC scroll-spy (within article view) ───────────────────────
+  const tocLinks = document.querySelectorAll('#tocList a');
+  const proseHeadings = () => document.querySelectorAll('#prose h2, #prose h3');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!document.getElementById('view-article').classList.contains('active')) return;
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const headings = proseHeadings();
+      let current = headings[0]?.id;
+      headings.forEach(h => {
+        if (h.getBoundingClientRect().top < 140) current = h.id;
+      });
+      tocLinks.forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + current));
+    });
+  });
+
+  // ── Cmd/Ctrl-K to focus search ─────────────────────────────────
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.querySelector('.topbar-search input')?.focus();
+    }
+  });
+</script>
+
+</body>
+</html>

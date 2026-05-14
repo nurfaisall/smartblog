@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  avatar    String?
+  bio       String?
+  createdAt DateTime @default(now())
+
+  posts    Post[]
+  glossary GlossaryTerm[]
+}
+
+model Post {
+  id          String     @id @default(cuid())
+  title       String
+  slug        String     @unique
+  subtitle    String?
+  content     String     @db.Text
+  excerpt     String?
+  category    String?
+  readMinutes Int        @default(5)
+  autoLink    Boolean    @default(true)
+  status      PostStatus @default(DRAFT)
+  authorId    String
+  publishedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  author       User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  outgoingLinks PostLink[] @relation("SourceLinks")
+  incomingLinks PostLink[] @relation("TargetLinks")
+  terms        PostTerm[]
+  tags         PostTag[]
+
+  @@index([status])
+  @@index([authorId])
+  @@index([publishedAt])
+}
+
+model GlossaryTerm {
+  id         String   @id @default(cuid())
+  term       String   @unique
+  slug       String   @unique
+  definition String   @db.Text
+  category   String?
+  authorId   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  author    User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  postTerms PostTerm[]
+
+  @@index([category])
+}
+
+model PostLink {
+  id           String   @id @default(cuid())
+  sourcePostId String
+  targetPostId String
+  phrase       String
+  approved     Boolean  @default(false)
+  score        Float
+  createdAt    DateTime @default(now())
+
+  sourcePost Post @relation("SourceLinks", fields: [sourcePostId], references: [id], onDelete: Cascade)
+  targetPost Post @relation("TargetLinks", fields: [targetPostId], references: [id], onDelete: Cascade)
+
+  @@unique([sourcePostId, targetPostId, phrase])
+  @@index([approved])
+}
+
+model PostTerm {
+  postId String
+  termId String
+
+  post Post         @relation(fields: [postId], references: [id], onDelete: Cascade)
+  term GlossaryTerm @relation(fields: [termId], references: [id], onDelete: Cascade)
+
+  @@id([postId, termId])
+}
+
+model Tag {
+  id    String    @id @default(cuid())
+  name  String    @unique
+  slug  String    @unique
+  posts PostTag[]
+}
+
+model PostTag {
+  postId String
+  tagId  String
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+}
